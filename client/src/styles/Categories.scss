@@ -1,0 +1,107 @@
+@import "./variables.scss";
+@import "./breakpoints.scss";
+
+.categories {
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: $lightgrey;
+
+  @include sm {
+    padding: 50px 20px;
+  }
+
+  h1 {
+    color: $blue;
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 15px;
+  }
+
+  p {
+    max-width: 700px;
+    font-size: 20px;
+  }
+
+  .categories_list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 50px 0;
+    justify-content: center;
+    gap: 20px;
+
+    a {
+      text-decoration: none;
+    }
+
+    .category {
+      position: relative;
+      display: flex;
+     flex-direction: column; /* stack icon, label, description vertically */
+      justify-content: flex-end; /* push text to bottom */
+      align-items: center;
+      width: 250px;
+      height: 200px;
+      cursor: pointer;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+      img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        top: 0;
+        left: 0;
+      }
+
+      .overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.55);
+        transition: 0.3s ease-in-out;
+        top: 0;
+        left: 0;
+      }
+
+      &_text {
+        position: relative;
+        color: white;
+        padding: 12px; /* add some padding so text doesn’t touch edges */
+        z-index: 2;    /* ensure text is above overlay */
+
+        &_icon {
+          font-size: 32px;
+          margin-bottom: 4px;
+        }
+
+        p {
+          margin: 0;
+          line-height: 1.2;
+        }
+
+        .category_description {
+          margin-top: 4px;
+          font-size: 0.85rem;
+          line-height: 1.2;
+          max-height: 2.4em;    /* limit to 2 lines */
+          overflow: hidden;     /* hide overflow */
+          text-overflow: ellipsis;
+          white-space: nowrap;  /* if you want it on a single line, drop this for multiline */
+        }
+      }
+
+      &:hover {
+        .overlay {
+          width: 80%;
+          height: 80%;
+        }
+      }
+
+    }
+  }
+}
