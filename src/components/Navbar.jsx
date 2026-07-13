@@ -84,6 +84,8 @@ export default function Navbar() {
 
         {dropdownMenu && !(mounted && user) && (
           <div className="navbar_right_accountmenu">
+            <Link href="/">Home</Link>
+            <Link href="/testimonials">Guest Testimonials</Link>
             <Link href="/login">Login</Link>
             <Link href="/register">Sign Up</Link>
           </div>
@@ -91,6 +93,8 @@ export default function Navbar() {
 
         {dropdownMenu && mounted && user && (
           <div className="navbar_right_accountmenu">
+            <Link href="/">Home</Link>
+            <Link href="/testimonials">Guest Testimonials</Link>
             <Link href={`/${user._id}/trips`}>Trip List</Link>
             <Link href={`/${user._id}/wishList`}>Wish List</Link>
             <Link href={`/${user._id}/properties`}>Property List</Link>
