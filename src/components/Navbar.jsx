@@ -83,7 +83,10 @@ export default function Navbar() {
         </button>
 
         {dropdownMenu && !(mounted && user) && (
-          <div className="navbar_right_accountmenu">
+          <div 
+            className="navbar_right_accountmenu"
+            onClick={() => setDropdownMenu(false)}
+          >
             <Link href="/">Home</Link>
             <Link href="/testimonials">Guest Testimonials</Link>
             <Link href="/login">Login</Link>
@@ -92,7 +95,10 @@ export default function Navbar() {
         )}
 
         {dropdownMenu && mounted && user && (
-          <div className="navbar_right_accountmenu">
+          <div 
+            className="navbar_right_accountmenu"
+            onClick={() => setDropdownMenu(false)}
+          >
             <Link href="/">Home</Link>
             <Link href="/testimonials">Guest Testimonials</Link>
             <Link href={`/${user._id}/trips`}>Trip List</Link>
