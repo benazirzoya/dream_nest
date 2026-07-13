@@ -8,8 +8,10 @@ import User from "@/lib/models/User";
 
 async function seedFeaturedVillas() {
   try {
-    // Clean old seeded database listings to sync image paths
-    await Listing.deleteMany({});
+    const count = await Listing.countDocuments();
+    if (count > 0) {
+      return; // Already seeded, skip to prevent ID rotation!
+    }
 
     // Create placeholder host if none exists
     let host = await User.findOne();
