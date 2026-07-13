@@ -88,6 +88,8 @@ export default function Navbar() {
             onClick={() => setDropdownMenu(false)}
           >
             <Link href="/">Home</Link>
+            <Link href="/about">About Us</Link>
+            <Link href="/contact">Contact Us</Link>
             <Link href="/testimonials">Guest Testimonials</Link>
             <Link href="/login">Login</Link>
             <Link href="/register">Sign Up</Link>
@@ -100,6 +102,8 @@ export default function Navbar() {
             onClick={() => setDropdownMenu(false)}
           >
             <Link href="/">Home</Link>
+            <Link href="/about">About Us</Link>
+            <Link href="/contact">Contact Us</Link>
             <Link href="/testimonials">Guest Testimonials</Link>
             <Link href={`/${user._id}/trips`}>Trip List</Link>
             <Link href={`/${user._id}/wishList`}>Wish List</Link>

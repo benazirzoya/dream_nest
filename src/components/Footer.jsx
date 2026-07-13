@@ -21,10 +21,10 @@ export default function Footer() {
         <div className="footer_center">
           <h3>Useful Links</h3>
           <ul>
-            <li>About Us</li>
-            <li>Terms and Conditions</li>
-            <li>Return and Refund Policy</li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact Us</a></li>
             <li><a href="/testimonials">Guest Testimonials</a></li>
+            <li>Terms and Conditions</li>
           </ul>
         </div>
 
