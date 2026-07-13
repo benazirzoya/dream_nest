@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+  --color-gold-50: #fbf8eb;
+  --color-gold-100: #f4ecce;
+  --color-gold-200: #eadd9a;
+  --color-gold-300: #dbca60;
+  --color-gold-400: #d4af37; /* Primary Gold */
+  --color-gold-500: #b89228;
+  --color-gold-600: #93701b;
+  --color-gold-700: #6e5015;
+  --color-gold-800: #49330f;
+  --color-gold-900: #291d09;
+  
+  --color-obsidian-950: #020203;
+  --color-obsidian-900: #050508;
+  --color-obsidian-800: #0a0a0f;
+  --color-obsidian-700: #121217;
+  --color-obsidian-600: #181822;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  --background: #020203;
+  --foreground: #f3f4f6;
+  --gold: #d4af37;
+  --gold-glow: rgba(212, 175, 55, 0.4);
+}
+
+body {
+  background-color: #020203 !important;
+  color: #f3f4f6 !important;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Hide default cursor only when hovering over specific custom-cursor enabled items (like luxury cards and buttons) */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active [data-cursor],
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active .gold-glow-button {
+    cursor: none !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020203;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b89228;
+}
+
+/* Cinematic Utilities */
+.gold-glow-border {
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-glow-border:hover {
+  border-color: rgba(212, 175, 55, 0.85);
+  box-shadow: 0 0 20px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.gold-glow-button {
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0));
+  color: #f3f4f6;
+  transition: all 0.4s ease;
+}
+
+.gold-glow-button:hover {
+  background: #d4af37;
+  color: #020203;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  border-color: #d4af37;
+}
+
+.glass-panel {
+  background: rgba(2, 2, 3, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #fff 30%, #eadd9a 70%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-luxury-glow {
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* Full height scroll-snap setup for storytelling pages if needed */
+.story-scroll-container {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  height: 100vh;
+}
+
+.story-scroll-section {
+  scroll-snap-align: start;
+  height: 100vh;
+  position: relative;
+}
+
+/* Animated Film Grain Overlay */
+.film-grain {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E') repeat;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 2;
+  animation: grain-motion 7s steps(9) infinite;
+}
+
+@keyframes grain-motion {
+  0%, 100% { transform:translate(0, 0); }
+  10% { transform:translate(-2%, -8%); }
+  20% { transform:translate(-8%, 4%); }
+  30% { transform:translate(5%, -15%); }
+  40% { transform:translate(-4%, 18%); }
+  50% { transform:translate(-10%, 6%); }
+  60% { transform:translate(10%, 0%); }
+  70% { transform:translate(0%, 10%); }
+  80% { transform:translate(2%, 25%); }
+  90% { transform:translate(-6%, 8%); }
+}
+
+/* Gentle Ocean Haze */
+.ocean-haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.04) 0%, transparent 60%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: color-dodge;
+  animation: haze-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes haze-drift {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.18) translate(3%, 4%); }
+}

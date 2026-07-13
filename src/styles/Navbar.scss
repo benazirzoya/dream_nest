@@ -1,0 +1,166 @@
+@import "./variables.scss";
+@import "./breakpoints.scss";
+
+.navbar {
+  padding: 20px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: linear-gradient(to bottom, rgba(2, 2, 3, 0.75) 0%, transparent 100%);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+
+  @include sm {
+    padding: 15px 25px;
+  }
+
+  /* Typographic Logo Styles */
+  .logo-container {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &_search {
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 30px;
+    height: 44px;
+    padding: 0px 18px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: rgba(10, 10, 15, 0.55);
+    backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      width: 160px;
+      transition: width 0.3s ease;
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      &:focus {
+        width: 200px;
+      }
+    }
+
+    &:hover, &:focus-within {
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+    }
+
+    @include lg {
+      display: none;
+    }
+  }
+
+  &_right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    .host {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 11px;
+      font-family: 'Cinzel', serif;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s ease;
+
+      &:hover {
+        color: #d4af37;
+        text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+      }
+
+      @include sm {
+        display: none;
+      }
+    }
+
+    &_account {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 30px;
+      gap: 12px;
+      background: rgba(10, 10, 15, 0.65);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+      &:hover {
+        border-color: rgba(212, 175, 55, 0.6);
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        transform: translateY(-1px);
+      }
+
+      img {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1.5px solid #d4af37;
+        object-fit: cover;
+      }
+    }
+
+    &_accountmenu {
+      position: absolute;
+      background: rgba(10, 10, 15, 0.95);
+      backdrop-filter: blur(20px);
+      right: 80px;
+      top: 75px;
+      display: flex;
+      flex-direction: column;
+      width: 220px;
+      padding: 12px 0;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.05);
+      z-index: 9999;
+      overflow: hidden;
+
+      @include sm {
+        right: 25px;
+      }
+
+      a {
+        width: 100%;
+        padding: 10px 22px;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 11px;
+        font-family: 'Cinzel', serif;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: #d4af37;
+          background: rgba(212, 175, 55, 0.08);
+          padding-left: 26px;
+        }
+      }
+    }
+  }
+}
