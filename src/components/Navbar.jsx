@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { setLogout } from "@/redux/state";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { FaSearch, FaUser, FaBars } from "react-icons/fa";
 
 export default function Navbar() {
@@ -15,10 +15,26 @@ export default function Navbar() {
   const user = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Automatically close dropdown on page navigation
+  useEffect(() => {
+    setDropdownMenu(false);
+  }, [pathname]);
+
+  // Automatically close dropdown on scroll
+  useEffect(() => {
+    if (!dropdownMenu) return;
+    const handleScroll = () => {
+      setDropdownMenu(false);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [dropdownMenu]);
 
   const handleSearch = (e) => {
     e.preventDefault();
