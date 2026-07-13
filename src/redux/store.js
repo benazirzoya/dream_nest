@@ -32,6 +32,7 @@ const persistConfig = {
   key: "root",
   version: 1,
   storage,
+  blacklist: ["listings"],
 };
 
 const persistedReducer = persistReducer(persistConfig, state);
