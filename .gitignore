@@ -43,3 +43,5 @@ next-env.d.ts
 # legacy backups
 client_old/
 server_old/
+
+.vercel

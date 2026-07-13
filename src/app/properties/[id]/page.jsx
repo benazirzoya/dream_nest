@@ -271,7 +271,7 @@ export default function ListingDetailsPage({ params }) {
               <img
                 src={
                   listing?.creator?.profileImagePath
-                    ? `http://localhost:3001/${listing.creator.profileImagePath.replace("public/", "").replace("public\\", "").replace(/\\/g, "/").replace(/^\//, "")}`
+                    ? `/${listing.creator.profileImagePath.replace("public/", "").replace("public\\", "").replace(/\\/g, "/").replace(/^\//, "")}`
                     : "/assets/addImage.png"
                 }
                 alt={`${listing?.creator?.firstName} ${listing?.creator?.lastName}`}

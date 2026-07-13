@@ -79,9 +79,6 @@ export default function ListingCard({
   const formattedPhotoPath = (path) => {
     if (!path) return "/assets/addImage.png";
     const cleaned = path.replace("public/", "").replace("public\\", "").replace(/\\/g, "/").replace(/^\//, "");
-    if (cleaned.startsWith("uploads/")) {
-      return `http://localhost:3001/${cleaned}`;
-    }
     return `/${cleaned}`;
   };
 

@@ -75,7 +75,7 @@ export default function Navbar() {
             <FaUser className="user-icon" style={{ color: "#d4af37", fontSize: "14px" }} />
           ) : (
             <img
-              src={`http://localhost:3001/${user.profileImagePath.replace("public", "").replace(/\\/g, "/").replace(/^\//, "")}`}
+              src={`/${user.profileImagePath.replace("public", "").replace(/\\/g, "/").replace(/^\//, "")}`}
               alt="profile photo"
               style={{ objectFit: "cover", borderRadius: "50%", width: "22px", height: "22px" }}
             />
